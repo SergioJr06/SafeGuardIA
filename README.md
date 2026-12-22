@@ -1,6 +1,6 @@
 # 🛡️ SafeGuard IA — Monitoramento Inteligente de EPIs
 
-O **SafeGuard IA** é uma solução de Visão Computacional desenvolvida para as exigências da **Indústria 4.0**. Utilizando a arquitetura **YOLOv8**, o sistema automatiza a fiscalização de Equipamentos de Proteção Individual (EPIs), garantindo segurança em tempo real com gestão flexível, remota e integrada.
+O **SafeGuard IA** é uma solução de Visão Computacional desenvolvida para as exigências da **Indústria 4.0**. Utilizando a arquitetura **YOLOv8**, o sistema auxilia o monitoramento de Equipamentos de Proteção Individual (EPIs), com registros de possíveis ocorrências e gestão flexível, remota e integrada.
 
 ## Projeto Campeão da I-Tech 2026: Feira de Ciências do SENAI-SP Cruzeiro
 
@@ -28,7 +28,7 @@ flowchart LR
 
 | Recurso | Descrição |
 |---|---|
-| 🔍 **Detecção Multiobjeto** | Identificação simultânea de Capacete, Óculos, Luvas, Botas, Protetor Auricular, Máscara e Colete |
+| 🔍 **Detecção Multiobjeto** | Detecção de classes de EPIs e de ausência explícita conforme as classes disponíveis no modelo |
 | ⚙️ **Gestão Dinâmica** | Painel administrativo (Streamlit) para ativar/desativar regras por câmera via JSON em tempo real |
 | 🌐 **Acesso Remoto IoT** | Dashboard acessível via 4G/5G com tunelamento seguro Ngrok e QR Code automático |
 | 📸 **Snapshot de Violação** | Captura automática com lógica de cooldown ao detectar infrações |
@@ -43,7 +43,7 @@ flowchart LR
 SAFEGUARDIA/
 ├── config/                  # Configurações JSON (regras por câmera)
 │   └── config.json
-├── dataset/                 # Banco de imagens
+├── dataset/                 # Estrutura local de dados (direitos de redistribuição em revisão)
 │   ├── raw/                 # Imagens brutas para treinamento
 │   └── processed/           # Imagens redimensionadas (640x640)
 ├── models/                  # Pesos da IA
@@ -140,3 +140,15 @@ python src/launcher.py
 - O `.gitignore` garante que `venv/`, credenciais e capturas não sejam enviados ao repositório.
 - **Nunca commite** tokens do Ngrok ou senhas de câmeras no código-fonte.
 - Em produção, armazene credenciais em variáveis de ambiente (`.env` + `python-dotenv`).
+
+---
+## Dados, atribuição e licenças
+
+O modelo experimental documentado no [Hugging Face](https://huggingface.co/SergioJr06/safeguard-ia-ppe-detector) é um YOLOv8n treinado pelo autor no Kaggle. A compilação EPI IA v1 reúne 8.684 imagens no inventário original e 22.134 imagens na versão exportada, incluindo aumento de dados. Consulte [DATASET_ATTRIBUTION.md](DATASET_ATTRIBUTION.md) para as fontes, quantidades, licenças declaradas e limitações.
+
+**Atenção:** o dataset reúne fontes distintas; o conjunto inteiro não é domínio público. As licenças de 900 imagens de duas fontes seguem sem verificação e a origem de imagens de terceiros precisa de revisão antes de eventual redistribuição. A documentação não concede autorização sobre imagens de terceiros.
+
+O código de autoria do projeto é disponibilizado sob a [GNU Affero General Public License v3.0](LICENSE). O componente YOLO e seus pesos derivados seguem os termos aplicáveis da [Ultralytics](https://www.ultralytics.com/license). Imagens, anotações e outros materiais de terceiros mantêm seus próprios termos; a licença do código não altera a licença dos dados. 
+
+O SafeGuard IA é um protótipo experimental de apoio ao monitoramento. Não garante conformidade ou segurança e não substitui inspeção humana nem procedimentos de segurança do trabalho.
+
